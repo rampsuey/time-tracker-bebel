@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Controle de Tempo de Tela</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Controle de Tempo de Tela da Bebel</h1>
+      <button id="parentToggle" class="parent-toggle" aria-expanded="false" title="Modo dos pais">
+        🔒 Modo dos Pais
+      </button>
+    </header>
+
+    <main class="container">
+      <section class="status-card">
+        <div class="remaining-label">Restante Hoje</div>
+        <div id="remaining" class="remaining-time">--:--</div>
+        <div class="sub-status">
+          <span>Cota Diária: <strong id="allowanceLabel">--</strong> min</span>
+          <span>Usado: <strong id="usedLabel">--</strong> min</span>
+        </div>
+        <div class="controls">
+          <button id="startBtn" class="primary">Iniciar Sessão</button>
+          <button id="stopBtn" class="danger" disabled>Encerrar Sessão</button>
+        </div>
+        <div id="activeHint" class="hint" hidden>Sessão em andamento…</div>
+      </section>
+
+      <section class="sessions">
+        <h2>Sessões de Hoje</h2>
+        <ul id="sessionList" class="session-list"></ul>
+        <div class="sessions-actions">
+          <button id="clearTodayBtn" class="outline" data-parent>Limpar Hoje</button>
+        </div>
+      </section>
+
+      <section id="parentPanel" class="parent-panel" hidden>
+        <h2>Controles dos Pais</h2>
+        <div class="grid">
+          <label>
+            Cota Diária (minutos)
+            <input id="allowanceInput" type="number" min="0" step="5" placeholder="ex.: 60" />
+          </label>
+          <button id="saveAllowanceBtn" class="primary" data-parent>Salvar Cota</button>
+
+          <label>
+            Conceder Minutos Extras (hoje)
+            <input id="extraInput" type="number" min="0" step="5" placeholder="ex.: 15" />
+          </label>
+          <button id="grantExtraBtn" class="secondary" data-parent>Conceder</button>
+        </div>
+
+        <details class="pin-block">
+          <summary>Definir/Alterar PIN dos Pais</summary>
+          <div class="grid">
+            <label>
+              Novo PIN (opcional)
+              <input id="pinInput" type="password" inputmode="numeric" pattern="[0-9]*" placeholder="4+ dígitos" />
+            </label>
+            <button id="savePinBtn" class="outline" data-parent>Salvar PIN</button>
+          </div>
+          <p class="note">Nota: o PIN é armazenado localmente neste dispositivo e não é seguro contra usuários avançados. Serve apenas como dissuasão rápida.</p>
+        </details>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <small>Os dados são armazenados localmente neste navegador. Permanecem após atualizar a página.</small>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+  </html>
